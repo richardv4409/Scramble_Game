@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Scramble Game</title>
+    <meta name="description" content="Fast-paced word scramble game" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🔤</text></svg>">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <h1 class="title">Scramble</h1>
+        <div class="meta">
+          <div class="meta__item">
+            <span class="meta__label">Score</span>
+            <span id="score" class="meta__value">0</span>
+          </div>
+          <div class="meta__item">
+            <span class="meta__label">Best</span>
+            <span id="best" class="meta__value">0</span>
+          </div>
+          <div class="meta__item">
+            <span class="meta__label">Time</span>
+            <span id="time" class="meta__value">60</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="game">
+        <section class="controls">
+          <label>
+            Difficulty
+            <select id="difficulty">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </label>
+          <button id="startBtn" class="btn btn--primary">Start</button>
+          <button id="newRoundBtn" class="btn" title="Skip to a new word" disabled>Skip</button>
+        </section>
+
+        <section class="scramble">
+          <div id="scrambled" class="scramble__tiles" aria-live="polite"></div>
+          <div class="answer">
+            <input id="answerInput" type="text" inputmode="latin" autocomplete="off" spellcheck="false" placeholder="Type the word" disabled />
+            <button id="checkBtn" class="btn btn--accent" disabled>Check</button>
+          </div>
+          <div class="helpers">
+            <button id="shuffleBtn" class="btn" title="Shuffle letters" disabled>Shuffle</button>
+            <button id="hintBtn" class="btn" title="Reveal first letter (-2)" disabled>Hint</button>
+            <span id="message" class="message" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+      </main>
+
+      <footer class="app__footer">
+        <p>Solve as many as you can in 60 seconds. Correct = +word length. Hint costs 2 points. Good luck!</p>
+      </footer>
+    </div>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
